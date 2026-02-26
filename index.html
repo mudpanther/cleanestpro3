@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CleanestProNY — Premium Cleaning Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg1:      #0a1628;
+      --bg2:      #0d2137;
+      --bg3:      #0f2a42;
+      --teal:     #00c9a7;
+      --teal2:    #00e5c0;
+      --blue:     #4a9eff;
+      --purple:   #7c6af7;
+      --gold:     #f0c040;
+      --white:    #ffffff;
+      --offwhite: #f0f4f8;
+      --muted:    rgba(255,255,255,0.5);
+      --glass-bg: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.12);
+      --glass-hover: rgba(255,255,255,0.1);
+      --serif:    'Playfair Display', Georgia, serif;
+      --sans:     'Outfit', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg1);
+      color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── CUSTOM CURSOR ── */
+    .cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--teal);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.25s, height 0.25s, background 0.25s;
+      mix-blend-mode: screen;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1.5px solid rgba(0,201,167,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.12s ease, width 0.3s, height 0.3s, border-color 0.3s;
+    }
+
+    body:has(a:hover) .cursor,
+    body:has(button:hover) .cursor { width: 18px; height: 18px; background: var(--teal2); }
+    body:has(a:hover) .cursor-ring,
+    body:has(button:hover) .cursor-ring { width: 52px; height: 52px; border-color: rgba(0,229,192,0.6); }
+
+    /* ── AMBIENT BACKGROUND ── */
+    .ambient {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.18;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    .orb1 { width: 700px; height: 700px; top: -200px; left: -150px; background: var(--teal); animation-duration: 22s; }
+    .orb2 { width: 500px; height: 500px; top: 30%; right: -100px; background: var(--blue); animation-duration: 17s; animation-delay: -5s; }
+    .orb3 { width: 400px; height: 400px; bottom: 10%; left: 20%; background: var(--purple); animation-duration: 20s; animation-delay: -10s; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.06); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(10,22,40,0.6);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: background 0.3s;
+    }
+
+    nav.scrolled {
+      background: rgba(10,22,40,0.88);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.7rem;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 20px rgba(0,201,167,0.4);
+    }
+
+    .logo-mark svg {
+      width: 18px; height: 18px;
+      stroke: white; fill: none; stroke-width: 2.2;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .logo-wordmark {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: white;
+      letter-spacing: 0.01em;
+    }
+
+    .logo-wordmark span { color: var(--teal); }
+
+    .nav-links {
+      display: flex; gap: 2.4rem; list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 100%;
+      height: 1px;
+      background: var(--teal);
+      transition: right 0.25s ease;
+    }
+
+    .nav-links a:hover { color: white; }
+    .nav-links a:hover::after { right: 0; }
+
+    .nav-cta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,201,167,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(0,201,167,0.5);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 5% 5rem;
+      overflow: hidden;
+    }
+
+    /* Particle canvas */
+    #particles {
+      position: absolute; inset: 0;
+      z-index: 0; pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem; align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      border-radius: 50px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--teal);
+      letter-spacing: 0.05em;
+      margin-bottom: 1.8rem;
+      animation: fadeUp 0.9s 0.1s both;
+    }
+
+    .eyebrow-dot {
+      width: 7px; height: 7px;
+      background: var(--teal);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 500;
+      line-height: 1.1;
+      color: white;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.9s 0.25s both;
+    }
+
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 440px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.9s 0.38s both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; align-items: center;
+      animation: fadeUp 0.9s 0.5s both;
+    }
+
+    .btn-glow {
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      color: white;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 0 30px rgba(0,201,167,0.4);
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-glow::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--teal2), var(--blue));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .btn-glow:hover { transform: translateY(-3px); box-shadow: 0 0 45px rgba(0,201,167,0.6); }
+    .btn-glow:hover::before { opacity: 1; }
+    .btn-glow span { position: relative; z-index: 1; }
+
+    .btn-glass {
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: white;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+      transition: all 0.25s;
+    }
+
+    .btn-glass:hover {
+      background: var(--glass-hover);
+      border-color: rgba(0,201,167,0.4);
+      box-shadow: 0 0 20px rgba(0,201,167,0.15);
+    }
+
+    /* Hero right — glass card stack */
+    .hero-cards {
+      position: relative; height: 500px;
+      animation: fadeUp 0.9s 0.4s both;
+    }
+
+    .hcard {
+      position: absolute;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 1.8rem;
+      transition: transform 0.4s ease, box-shadow 0.4s;
+    }
+
+    .hcard:hover {
+      transform: translateY(-6px) !important;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 40px rgba(0,201,167,0.1);
+    }
+
+    .hcard-main {
+      width: 280px;
+      top: 40px; left: 20px;
+      transform: rotate(-2deg);
+      background: rgba(0,201,167,0.08);
+      border-color: rgba(0,201,167,0.2);
+    }
+
+    .hcard-stat {
+      width: 200px;
+      top: 180px; right: 0;
+      transform: rotate(2.5deg);
+    }
+
+    .hcard-review {
+      width: 260px;
+      bottom: 20px; left: 40px;
+      transform: rotate(1deg);
+    }
+
+    .hcard-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.8rem;
+    }
+
+    .hcard-img {
+      width: 100%; height: 140px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .hcard-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: white;
+      margin-bottom: 0.4rem;
+    }
+
+    .hcard-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stat-big {
+      font-family: var(--serif);
+      font-size: 3rem;
+      font-weight: 500;
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .review-stars { font-size: 0.85rem; color: var(--gold); margin-bottom: 0.6rem; }
+
+    .review-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      position: relative; z-index: 1;
+      background: rgba(255,255,255,0.04);
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      padding: 1.3rem 5%;
+      display: flex; justify-content: center; gap: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .trust-item:hover { color: white; }
+
+    .trust-item svg {
+      width: 16px; height: 16px;
+      stroke: var(--teal); fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ── GLASS SECTION WRAPPER ── */
+    section { position: relative; z-index: 1; padding: 7rem 5%; }
+
+    .glass-section { background: rgba(255,255,255,0.02); }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 500;
+      line-height: 1.2;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.8;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-img-main {
+      width: 100%; height: 500px;
+      object-fit: cover;
+      border-radius: 24px;
+      display: block;
+    }
+
+    .about-img-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      background: linear-gradient(180deg, transparent 50%, rgba(10,22,40,0.6) 100%);
+    }
+
+    .about-glass-card {
+      position: absolute;
+      bottom: 24px; left: 24px; right: 24px;
+      background: rgba(10,22,40,0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.4rem 1.6rem;
+      display: flex; gap: 2rem;
+    }
+
+    .about-stat { text-align: center; }
+
+    .about-stat-num {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 500;
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .about-stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .about-divider {
+      width: 1px;
+      background: var(--glass-border);
+      align-self: stretch;
+    }
+
+    .about-text { }
+
+    .about-text .section-body { margin-bottom: 1rem; }
+
+    .perks-list {
+      display: flex; flex-direction: column; gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .perk {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 1rem 1.4rem;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s;
+    }
+
+    .perk:hover {
+      background: var(--glass-hover);
+      border-color: rgba(0,201,167,0.3);
+      transform: translateX(6px);
+    }
+
+    .perk-icon {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, rgba(0,201,167,0.2), rgba(74,158,255,0.2));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .perk-icon svg {
+      width: 18px; height: 18px;
+      stroke: var(--teal); fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .perk-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .perk-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ── SERVICES ── */
+    .services-inner { max-width: 1200px; margin: 0 auto; }
+
+    .services-top {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem;
+    }
+
+    .tab-row { display: flex; gap: 0.5rem; }
+
+    .tab-btn {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--muted);
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.25s;
+    }
+
+    .tab-btn:hover {
+      border-color: rgba(0,201,167,0.4);
+      color: white;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 4px 20px rgba(0,201,167,0.35);
+    }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .service-panel { display: none; }
+    .service-panel.active { display: grid; }
+
+    .service-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 2.2rem 2rem;
+      transition: all 0.35s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--blue));
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+
+    .service-card:hover {
+      background: var(--glass-hover);
+      border-color: rgba(0,201,167,0.25);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25), 0 0 40px rgba(0,201,167,0.08);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon-wrap {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, rgba(0,201,167,0.15), rgba(74,158,255,0.15));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.4rem;
+      border: 1px solid rgba(0,201,167,0.2);
+      transition: box-shadow 0.3s;
+    }
+
+    .service-card:hover .service-icon-wrap {
+      box-shadow: 0 0 20px rgba(0,201,167,0.3);
+    }
+
+    .service-icon-wrap svg {
+      width: 22px; height: 22px;
+      stroke: var(--teal); fill: none;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .service-title {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: white;
+      margin-bottom: 0.6rem;
+    }
+
+    .service-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1.3rem;
+    }
+
+    .service-items {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 0.4rem;
+    }
+
+    .service-items li {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+
+    .service-items li::before {
+      content: '';
+      width: 5px; height: 5px;
+      background: var(--teal);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── GALLERY ── */
+    #gallery { padding: 0; overflow: hidden; }
+
+    .gallery-track-wrap {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-track-wrap::before,
+    .gallery-track-wrap::after {
+      content: '';
+      position: absolute; top: 0; bottom: 0;
+      width: 180px; z-index: 2;
+      pointer-events: none;
+    }
+
+    .gallery-track-wrap::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--bg1), transparent);
+    }
+
+    .gallery-track-wrap::after {
+      right: 0;
+      background: linear-gradient(-90deg, var(--bg1), transparent);
+    }
+
+    .gallery-track {
+      display: flex; gap: 12px;
+      animation: marquee 30s linear infinite;
+      width: max-content;
+    }
+
+    .gallery-track:hover { animation-play-state: paused; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .gallery-track img {
+      width: 320px; height: 220px;
+      object-fit: cover;
+      border-radius: 16px;
+      flex-shrink: 0;
+      filter: saturate(0.8) brightness(0.85);
+      transition: filter 0.4s, transform 0.4s;
+    }
+
+    .gallery-track img:hover {
+      filter: saturate(1.1) brightness(1);
+      transform: scale(1.03);
+    }
+
+    /* ── PROCESS ── */
+    .process-inner {
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    .steps-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem; margin-top: 4rem;
+      position: relative;
+    }
+
+    .steps-row::before {
+      content: '';
+      position: absolute;
+      top: 34px; left: 12%; right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--teal), var(--blue), transparent);
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .step-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 2rem 1.6rem;
+      text-align: center;
+      position: relative; z-index: 1;
+      transition: all 0.3s;
+    }
+
+    .step-card:hover {
+      background: var(--glass-hover);
+      border-color: rgba(0,201,167,0.3);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+    }
+
+    .step-circle {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.4rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(0,201,167,0.4);
+    }
+
+    .step-title {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: white;
+      margin-bottom: 0.6rem;
+    }
+
+    .step-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .reviews-inner { max-width: 1100px; margin: 0 auto; }
+
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem; margin-top: 3.5rem;
+    }
+
+    .review-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 2.2rem 2rem;
+      transition: all 0.3s;
+    }
+
+    .review-card:hover {
+      background: var(--glass-hover);
+      border-color: rgba(0,201,167,0.25);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+
+    .review-stars { font-size: 0.85rem; color: var(--gold); margin-bottom: 1rem; letter-spacing: 0.05em; }
+
+    .review-text {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.97rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.75;
+      margin-bottom: 1.6rem;
+    }
+
+    .reviewer {
+      display: flex; align-items: center; gap: 0.9rem;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1.2rem;
+    }
+
+    .reviewer-av {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .reviewer-loc {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: rgba(0,0,0,0.2); }
+
+    .contact-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 6rem; align-items: start;
+    }
+
+    .contact-left .section-body { margin-bottom: 2.5rem; }
+
+    .contact-items {
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 1rem 1.3rem;
+      backdrop-filter: blur(10px);
+      transition: all 0.25s;
+    }
+
+    .contact-item:hover {
+      background: var(--glass-hover);
+      border-color: rgba(0,201,167,0.3);
+      transform: translateX(5px);
+    }
+
+    .contact-item svg {
+      width: 18px; height: 18px;
+      stroke: var(--teal); fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .contact-item-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .contact-item-val {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.75);
+    }
+
+    /* ── FORM ── */
+    .form-glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(24px);
+      border-radius: 24px;
+      padding: 3rem;
+    }
+
+    .form-heading {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: white;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .contact-form {
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .form-group label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: white;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      outline: none;
+      transition: all 0.25s;
+      -webkit-appearance: none;
+    }
+
+    .form-group select { cursor: pointer; }
+
+    .form-group select option {
+      background: var(--bg2);
+      color: white;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--teal);
+      background: rgba(0,201,167,0.06);
+      box-shadow: 0 0 0 3px rgba(0,201,167,0.1);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 1rem 2.4rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      align-self: flex-start;
+      box-shadow: 0 6px 24px rgba(0,201,167,0.35);
+      margin-top: 0.4rem;
+      position: relative; overflow: hidden;
+    }
+
+    .form-submit::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0,201,167,0.5);
+    }
+
+    .form-submit:hover::after { opacity: 1; }
+
+    .form-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 1;
+      background: rgba(0,0,0,0.4);
+      border-top: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      padding: 3rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: white;
+    }
+
+    .footer-logo span { color: var(--teal); }
+
+    .footer-tagline {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .footer-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--teal); }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .hero-inner,
+      .about-grid,
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-cards { display: none; }
+      .services-grid,
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .steps-row { grid-template-columns: 1fr 1fr; }
+      .steps-row::before { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .services-grid,
+      .reviews-grid { grid-template-columns: 1fr; }
+      .steps-row { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .trust-bar { gap: 1.2rem; justify-content: flex-start; }
+      .form-glass { padding: 2rem 1.4rem; }
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Ambient orbs -->
+  <div class="ambient">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <!-- ════════════════ NAV -->
+  <nav id="mainNav">
+    <a href="#home" class="nav-logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="logo-wordmark">CleanestPro<span>NY</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get a Free Quote</a>
+  </nav>
+
+  <!-- ════════════════ HERO -->
+  <section class="hero" id="home">
+    <canvas id="particles"></canvas>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <div class="eyebrow-dot"></div>
+          Trusted across New York
+        </div>
+        <h1>
+          Spaces That<br>
+          <span class="gradient-text">Shine</span> For You.
+        </h1>
+        <p class="hero-sub">
+          Premium residential and commercial cleaning — delivered with precision, care, and a standard your spaces deserve.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-glow"><span>Get a Free Quote →</span></a>
+          <a href="#services" class="btn-glass">View Services</a>
+        </div>
+      </div>
+      <div class="hero-cards">
+        <div class="hcard hcard-main">
+          <div class="hcard-label">Latest Clean</div>
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=80&auto=format&fit=crop" class="hcard-img" alt="Clean kitchen" />
+          <div class="hcard-title">Deep Kitchen Clean</div>
+          <div class="hcard-sub">Upper West Side, NY</div>
+        </div>
+        <div class="hcard hcard-stat">
+          <div class="hcard-label">Happy Clients</div>
+          <div class="stat-big">500+</div>
+          <div class="hcard-sub" style="margin-top:0.4rem">Across Greater NY</div>
+        </div>
+        <div class="hcard hcard-review">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"The most thorough clean I've ever had. Absolutely recommend!"</p>
+          <div style="font-size:0.72rem; color:var(--muted); margin-top:0.7rem;">— Maria S., Yonkers NY</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      Fully Insured & Bonded
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>
+      Background-Checked Team
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+      5-Star Rated
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Flexible Scheduling
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+      Eco-Friendly Products
+    </div>
+  </div>
+
+  <!-- ════════════════ ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900&q=85&auto=format&fit=crop&crop=center" class="about-img-main" alt="Professional cleaner" />
+        <div class="about-img-overlay"></div>
+        <div class="about-glass-card">
+          <div class="about-stat">
+            <div class="about-stat-num">500+</div>
+            <div class="about-stat-label">Happy Clients</div>
+          </div>
+          <div class="about-divider"></div>
+          <div class="about-stat">
+            <div class="about-stat-num">8yr</div>
+            <div class="about-stat-label">In Business</div>
+          </div>
+          <div class="about-divider"></div>
+          <div class="about-stat">
+            <div class="about-stat-num">100%</div>
+            <div class="about-stat-label">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">More Than a <span class="gradient-text">Clean Space</span></h2>
+        <p class="section-body">CleanestProNY is a local New York cleaning team built on trust, consistency, and genuine care. We treat every home and office as if it were our own.</p>
+        <p class="section-body" style="margin-top:0.8rem;">From Manhattan apartments to Westchester offices — we show up, we do the work, and we make sure you love the results.</p>
+        <div class="perks-list">
+          <div class="perk">
+            <div class="perk-icon">
+              <svg viewBox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064"/></svg>
+            </div>
+            <div>
+              <div class="perk-title">Eco-Friendly Products</div>
+              <div class="perk-desc">Safe for kids, pets & the planet</div>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">
+              <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div>
+              <div class="perk-title">Fully Insured & Bonded</div>
+              <div class="perk-desc">Every team member background-checked</div>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">
+              <svg viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14z"/><path d="M7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/></svg>
+            </div>
+            <div>
+              <div class="perk-title">Satisfaction Guaranteed</div>
+              <div class="perk-desc">Not happy? We come back and fix it</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ GALLERY MARQUEE -->
+  <section id="gallery">
+    <div class="gallery-track-wrap">
+      <div class="gallery-track">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80&auto=format&fit=crop" alt="Clean home" />
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80&auto=format&fit=crop" alt="Kitchen" />
+        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400&q=80&auto=format&fit=crop" alt="Bathroom" />
+        <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=400&q=80&auto=format&fit=crop" alt="Floors" />
+        <img src="https://images.unsplash.com/photo-1558317374-067fb5f30001?w=400&q=80&auto=format&fit=crop" alt="Office" />
+        <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?w=400&q=80&auto=format&fit=crop" alt="Supplies" />
+        <!-- duplicate for seamless loop -->
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80&auto=format&fit=crop" alt="Clean home" />
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80&auto=format&fit=crop" alt="Kitchen" />
+        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400&q=80&auto=format&fit=crop" alt="Bathroom" />
+        <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=400&q=80&auto=format&fit=crop" alt="Floors" />
+        <img src="https://images.unsplash.com/photo-1558317374-067fb5f30001?w=400&q=80&auto=format&fit=crop" alt="Office" />
+        <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?w=400&q=80&auto=format&fit=crop" alt="Supplies" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ SERVICES -->
+  <section id="services" class="glass-section">
+    <div class="services-inner">
+      <div class="services-top reveal">
+        <div>
+          <div class="section-label">What We Offer</div>
+          <h2 class="section-title">Services for <span class="gradient-text">Every Space</span></h2>
+        </div>
+        <div class="tab-row">
+          <button class="tab-btn active" onclick="switchTab('residential', this)">Residential</button>
+          <button class="tab-btn" onclick="switchTab('commercial', this)">Commercial</button>
+          <button class="tab-btn" onclick="switchTab('specialty', this)">Specialty</button>
+        </div>
+      </div>
+
+      <!-- RESIDENTIAL -->
+      <div class="service-panel active services-grid reveal" id="tab-residential">
+        <div class="service-card">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="service-title">Regular Cleaning</div>
+          <p class="service-desc">Consistent care on a schedule that keeps your home feeling fresh all week long.</p>
+          <ul class="service-items">
+            <li>All rooms dusted & vacuumed</li>
+            <li>Kitchen & bathrooms sanitized</li>
+            <li>Floors mopped throughout</li>
+            <li>Trash removed</li>
+            <li>Weekly or bi-weekly visits</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+          </div>
+          <div class="service-title">Deep Clean</div>
+          <p class="service-desc">A thorough, top-to-bottom treatment for when your home needs serious attention.</p>
+          <ul class="service-items">
+            <li>Inside oven & refrigerator</li>
+            <li>Cabinet fronts & baseboards</li>
+            <li>Behind furniture & appliances</li>
+            <li>Blinds & window sills</li>
+            <li>Ideal for first-time visits</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div class="service-title">Move In / Move Out</div>
+          <p class="service-desc">Arrive to a fresh new home — or leave your old one spotless and deposit-ready.</p>
+          <ul class="service-items">
+            <li>Full deep clean protocol</li>
+            <li>Inside all appliances</li>
+            <li>All closets & cabinets</li>
+            <li>Wall spot-cleaning</li>
+            <li>Deposit-ready results</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- COMMERCIAL -->
+      <div class="service-panel services-grid" id="tab-commercial">
+        <div class="service-card">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="service-title">Office Cleaning</div>
+          <p class="service-desc">A clean, healthy workspace your team and clients will notice the moment they walk in.</p>
+          <ul class="service-items">
+            <li>Desks, surfaces & common areas</li>
+            <li>Restroom sanitization</li>
+            <li>Kitchen & break room</li>
+            <li>Trash & recycling</li>
+            <li>Daily, weekly, or monthly</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
+          </div>
+          <div class="service-title">Retail & Showroom</div>
+          <p class="service-desc">First impressions are everything. We keep your retail space looking immaculate.</p>
+          <ul class="service-items">
+            <li>Display & counter surfaces</li>
+            <li>Entrance & window cleaning</li>
+            <li>Floor buffing & mopping</li>
+            <li>After-hours scheduling</li>
+            <li>Custom cleaning checklist</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M3 2h1l1 2M7 2h1l1 2m-7 0h16l-2 7H6L4 4zm0 0H3M16 16a2 2 0 11-4 0 2 2 0 014 0zm-8 0a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <div class="service-title">Restaurant Cleaning</div>
+          <p class="service-desc">Health-code compliant, detail-driven cleaning for food service businesses.</p>
+          <ul class="service-items">
+            <li>Kitchen equipment degreasing</li>
+            <li>Hood & exhaust cleaning</li>
+            <li>Dining room & bar areas</li>
+            <li>Restrooms & service areas</li>
+            <li>Pre- or post-service timing</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SPECIALTY -->
+      <div class="service-panel services-grid" id="tab-specialty">
+        <div class="service-card">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <div class="service-title">Post-Construction</div>
+          <p class="service-desc">Renovation dust and debris removed so you can enjoy your new space right away.</p>
+          <ul class="service-items">
+            <li>Fine dust & debris removal</li>
+            <li>Surface & fixture polishing</li>
+            <li>Window & track cleaning</li>
+            <li>Floor protection removal</li>
+            <li>Final walk-through standard</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="service-title">Airbnb & Rental Prep</div>
+          <p class="service-desc">Turnover cleaning that earns 5-star cleanliness ratings from guests, every time.</p>
+          <ul class="service-items">
+            <li>Linen change & bed staging</li>
+            <li>Full sanitization protocol</li>
+            <li>Restock & reset amenities</li>
+            <li>Same-day turnaround available</li>
+            <li>Photo-ready presentation</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="service-title">Disinfection Service</div>
+          <p class="service-desc">Hospital-grade disinfection for spaces that demand elevated hygiene standards.</p>
+          <ul class="service-items">
+            <li>EPA-approved disinfectants</li>
+            <li>High-touch surface focus</li>
+            <li>Safe for kids & pets</li>
+            <li>HVAC vent cleaning</li>
+            <li>Available on short notice</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ PROCESS -->
+  <section id="process">
+    <div class="process-inner">
+      <div class="reveal">
+        <div class="section-label">How It Works</div>
+        <h2 class="section-title">Simple From <span class="gradient-text">Start to Finish</span></h2>
+        <p class="section-body">Getting a spotless space has never been easier. Here's exactly what to expect.</p>
+      </div>
+      <div class="steps-row reveal">
+        <div class="step-card">
+          <div class="step-circle">1</div>
+          <div class="step-title">Request a Quote</div>
+          <p class="step-desc">Fill out our quick form. We'll respond within a few hours with a clear, honest estimate.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-circle">2</div>
+          <div class="step-title">Pick Your Time</div>
+          <p class="step-desc">Choose a day and time that works for you. One-time or recurring — we adapt to you.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-circle">3</div>
+          <div class="step-title">We Come & Clean</div>
+          <p class="step-desc">Our vetted team arrives on time with everything needed. You don't even have to be home.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-circle">4</div>
+          <div class="step-title">Love the Result</div>
+          <p class="step-desc">Walk into a transformed space. Not perfect? We'll return and make it right — guaranteed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ TESTIMONIALS -->
+  <section id="testimonials" class="glass-section">
+    <div class="reviews-inner">
+      <div class="reveal">
+        <div class="section-label">Client Reviews</div>
+        <h2 class="section-title">Trusted by <span class="gradient-text">New Yorkers</span></h2>
+        <p class="section-body">Real clients, real results. Here's what people are saying about CleanestProNY.</p>
+      </div>
+      <div class="reviews-grid reveal">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"I've been using CleanestProNY for over a year. They're reliable, thorough, and genuinely kind. My apartment has never looked better — and my dog loves them too."</p>
+          <div class="reviewer">
+            <div class="reviewer-av">M</div>
+            <div>
+              <div class="reviewer-name">Maria S.</div>
+              <div class="reviewer-loc">Residential Client · Yonkers, NY</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Our office has never been cleaner. The team is professional, always on time, and they go above and beyond every single visit. Absolutely worth it."</p>
+          <div class="reviewer">
+            <div class="reviewer-av">D</div>
+            <div>
+              <div class="reviewer-name">David R.</div>
+              <div class="reviewer-loc">Office Manager · White Plains, NY</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Called them last minute for a move-out clean. They came the next day, did an incredible job, and I got my full deposit back. Recommending to everyone I know."</p>
+          <div class="reviewer">
+            <div class="reviewer-av">J</div>
+            <div>
+              <div class="reviewer-name">Jessica T.</div>
+              <div class="reviewer-loc">Move-Out Client · New Rochelle, NY</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Let's Get Your<br>Space <span class="gradient-text">Sparkling</span></h2>
+        <p class="section-body">Fill out the form and we'll respond within a few hours with a free, no-obligation quote. Honest pricing, no surprises.</p>
+        <div class="contact-items" style="margin-top:2rem;">
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.83a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.1a16 16 0 006 6l.36-.36a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <div>
+              <div class="contact-item-label">Call or Text</div>
+              <div class="contact-item-val">(845) 000-0000</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-val">info@cleanestprony.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <div class="contact-item-label">Service Area</div>
+              <div class="contact-item-val">New York City & Greater NY Metro</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="form-glass">
+          <div class="form-heading">Request a Free Quote</div>
+          <div class="form-sub">We'll get back to you within a few hours — usually much faster.</div>
+          <form class="contact-form" id="contactForm" onsubmit="submitForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name *</label>
+                <input type="text" name="fname" placeholder="Jane" required />
+              </div>
+              <div class="form-group">
+                <label>Last Name *</label>
+                <input type="text" name="lname" placeholder="Smith" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Email *</label>
+                <input type="email" name="email" placeholder="jane@example.com" required />
+              </div>
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" name="phone" placeholder="(917) 000-0000" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Property Address *</label>
+              <input type="text" name="address" placeholder="123 Main St, New York, NY 10001" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Service Needed *</label>
+                <select name="service" required>
+                  <option value="" disabled selected>Choose a service...</option>
+                  <optgroup label="Residential">
+                    <option>Regular / Recurring Cleaning</option>
+                    <option>Deep Clean</option>
+                    <option>Move In / Move Out</option>
+                  </optgroup>
+                  <optgroup label="Commercial">
+                    <option>Office Cleaning</option>
+                    <option>Retail / Showroom</option>
+                    <option>Restaurant Cleaning</option>
+                  </optgroup>
+                  <optgroup label="Specialty">
+                    <option>Post-Construction Clean</option>
+                    <option>Airbnb / Rental Turnover</option>
+                    <option>Disinfection Service</option>
+                  </optgroup>
+                  <option>Not Sure — Help Me Choose</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Frequency</label>
+                <select name="frequency">
+                  <option value="" disabled selected>How often?</option>
+                  <option>Just Once</option>
+                  <option>Every Week</option>
+                  <option>Every Two Weeks</option>
+                  <option>Once a Month</option>
+                  <option>Not Sure Yet</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Tell Us About Your Space</label>
+              <textarea name="message" placeholder="Square footage, number of rooms, special requests or anything else that would help us give you an accurate quote..."></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send My Request →</button>
+            <p class="form-note">🔒 Your info stays private. No spam, ever.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-logo">CleanestPro<span>NY</span></div>
+      <div class="footer-tagline">Premium cleaning across Greater New York</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 CleanestProNY. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // ── CUSTOM CURSOR
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top  = my + 'px';
+    });
+
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // ── NAV SCROLL
+    window.addEventListener('scroll', () => {
+      document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── PARTICLE CANVAS
+    const canvas = document.getElementById('particles');
+    const ctx    = canvas.getContext('2d');
+    let W, H, particles = [];
+
+    function resize() {
+      W = canvas.width  = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 70; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.5 + 0.3,
+        dx: (Math.random() - 0.5) * 0.3,
+        dy: (Math.random() - 0.5) * 0.3,
+        o: Math.random() * 0.5 + 0.1
+      });
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0, 201, 167, ${p.o})`;
+        ctx.fill();
+        p.x += p.dx; p.y += p.dy;
+        if (p.x < 0 || p.x > W) p.dx *= -1;
+        if (p.y < 0 || p.y > H) p.dy *= -1;
+      });
+      requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+
+    // ── TAB SWITCHING
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.service-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // ── SCROLL REVEAL
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+
+    // ── FORM
+    function submitForm(e) {
+      e.preventDefault();
+      const f = e.target;
+      const get = n => f.elements[n]?.value || '';
+      const name = get('fname') + ' ' + get('lname');
+
+      const subject = encodeURIComponent(`Quote Request from ${name} — ${get('service')}`);
+      const body = encodeURIComponent(
+        `New Quote Request — CleanestProNY\n\nName: ${name}\nEmail: ${get('email')}\nPhone: ${get('phone') || 'N/A'}\n\nAddress: ${get('address')}\nService: ${get('service')}\nFrequency: ${get('frequency') || 'N/A'}\n\nDetails:\n${get('message') || 'None provided.'}`
+      );
+
+      window.location.href = `mailto:info@cleanestprony.com?subject=${subject}&body=${body}`;
+
+      e.target.innerHTML = `
+        <div style="text-align:center; padding:4rem 1rem;">
+          <div style="font-size:3.5rem; margin-bottom:1.2rem;">✨</div>
+          <h3 style="font-family:'Playfair Display',serif; font-size:1.6rem; color:white; margin-bottom:0.8rem;">You're all set!</h3>
+          <p style="color:rgba(255,255,255,0.5); font-size:0.95rem; line-height:1.8;">Your request is on its way.<br>We'll be in touch within a few hours.</p>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
